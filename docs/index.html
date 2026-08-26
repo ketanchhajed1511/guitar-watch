@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instrument desk &middot; TPL lending library</title>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --card:#e9dcbe; --card-edge:#d3c09a; --ink:#1c1b18; --ink-soft:#5c5648;
+  --stamp-out:#8b2e22; --stamp-in:#2c5d42; --desk:#3a3730; --rule:#b9a882;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);
+  font-family:"Courier Prime",ui-monospace,monospace;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px);}
+.wrap{max-width:720px;margin:0 auto;padding:20px 14px 64px}
+header{color:var(--card);margin:8px 0 22px}
+h1{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:clamp(26px,7vw,40px);
+  line-height:1.05;margin:0 0 6px;letter-spacing:-.01em}
+.sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9bda2;margin:0}
+.meta{margin-top:12px;font-size:12px;color:#a89c84}
+.count{display:inline-block;border:1px solid #6d6657;padding:3px 9px;margin-right:6px;
+  border-radius:2px;color:#e9dcbe}
+.count.hot{background:var(--stamp-in);border-color:var(--stamp-in);color:#eef3ee}
+section h2{font-family:"Zilla Slab",Georgia,serif;color:var(--card);font-size:15px;
+  letter-spacing:.18em;text-transform:uppercase;margin:30px 0 12px;font-weight:600;
+  border-bottom:1px solid #5d5748;padding-bottom:6px}
+.card{position:relative;background:var(--card);border:1px solid var(--card-edge);
+  border-radius:2px;padding:14px 16px 30px;margin:0 0 12px;
+  box-shadow:0 1px 0 #cbb891, 0 6px 14px rgba(0,0,0,.22)}
+.card::after{content:"";position:absolute;left:50%;bottom:8px;width:15px;height:15px;
+  margin-left:-7px;border-radius:50%;background:var(--desk);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.card.free{background:#eee6cd;border-color:#b6c9b6}
+.callno{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.name{font-family:"Zilla Slab",Georgia,serif;font-size:19px;font-weight:600;
+  margin:2px 0 10px;line-height:1.2}
+.stamp{position:absolute;top:12px;right:12px;transform:rotate(-6deg);
+  border:2px solid var(--stamp-out);color:var(--stamp-out);font-size:10px;font-weight:700;
+  letter-spacing:.16em;padding:3px 7px;border-radius:2px;opacity:.85}
+.stamp.in{border-color:var(--stamp-in);color:var(--stamp-in);opacity:1}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td{padding:4px 0;border-bottom:1px dotted var(--rule);vertical-align:top}
+td.b{color:var(--ink);width:38%}
+td.n{color:var(--ink-soft);text-align:right;white-space:nowrap}
+.due{font-size:12px;color:var(--ink-soft);margin-top:9px;
+  border-top:1px solid var(--rule);padding-top:7px}
+.due b{color:var(--ink);font-weight:700}
+a.call{display:inline-block;margin-top:9px;color:var(--stamp-in);font-weight:700;
+  font-size:13px;text-decoration:none;border-bottom:1.5px solid var(--stamp-in)}
+a.rec{color:var(--ink-soft);font-size:11px;text-decoration:none;border-bottom:1px dotted}
+footer{color:#8e836e;font-size:11.5px;margin-top:34px;line-height:1.7}
+footer a{color:#b3a68c}
+@media(prefers-reduced-motion:no-preference){
+  .card{animation:rise .35s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}}
+}
+</style></head><body><div class="wrap">
+<header>
+  <p class="sub">Toronto Public Library &middot; circulation desk</p>
+  <h1>Instrument desk</h1>
+  <div class="meta">
+    <span class="count ">0 on shelf</span>
+    <span class="count">0 out</span>
+    <br><br>Last checked 
+  </div>
+</header>
+<section><h2>On the shelf now</h2><article class='card'><h3 class='name'>Nothing available</h3><div class='due'>Every instrument is out. This page refreshes itself every 10 minutes, and your phone gets a push the moment that changes.</div></article></section><section><h2>Currently out</h2></section>
+<footer>
+  Instruments can&rsquo;t be reserved. When something frees up, call the branch and ask
+  them to keep it behind the desk until you arrive.<br><br>
+  Parkdale 416-393-7686 &middot; Downsview 416-395-5720 &middot; York Woods 416-395-5980<br><br>
+  <a href="https://tpl.ca/using-the-library/services/borrow-a-musical-instrument/">Lending library details</a>
+</footer>
+</div></body></html>
