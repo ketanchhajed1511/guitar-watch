@@ -1,0 +1,91 @@
+# .github/workflows/watch-guitar.yml
+#
+# Repo must be PUBLIC -- Actions minutes are unlimited and free on public
+# repos. Private caps at 2,000/month and this would blow past it. Your
+# NTFY_TOPIC is a repo secret and stays hidden either way.
+#
+# Setup:
+#   Settings -> Secrets and variables -> Actions -> New secret
+#     NTFY_TOPIC = your-topic
+#   Settings -> Actions -> General -> Workflow permissions
+#     -> Read and write permissions
+
+name: Watch TPL instruments
+
+on:
+  schedule:
+    # Priority items (the guitars) every 10 min, on odd offsets to dodge
+    # GitHub's :00/:30 scheduling backlog. The :03 run also does a full
+    # sweep of all 54 instruments.
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      full_sweep:
+        description: "Check all 54 instruments"
+        type: boolean
+        default: true
+
+concurrency:
+  group: instrument-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-v1
+
+      - name: Install
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+
+      - name: Decide sweep mode
+        id: mode
+        run: |
+          if [[ "${{ inputs.full_sweep }}" == "true" ]] || [[ "$(date -u +%M)" == 0* ]]; then
+            echo "full=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "full=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check availability
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FULL_SWEEP: ${{ steps.mode.outputs.full }}
+          # GROUPS: "guitar,ukulele"     # optional: limit to these groups
+          # BRANCHES: "downsview"        # optional: limit to these branches
+        run: python3 guitar_watch_browser.py
+
+      - name: Upload debug output
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-page-text
+          path: debug-*.txt
+          if-no-files-found: ignore
+
+      - name: Publish state and dashboard
+        if: always()
+        run: |
+          git config user.name  "instrument-watch"
+          git config user.email "actions@github.com"
+          git add state.json docs/index.html 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git commit -m "update: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash || true
+            git push
+          fi
